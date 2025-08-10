@@ -29,6 +29,15 @@ const TransferKernel7 = () => {
   return (
     <div className="flex flex-col gap-4 max-w-md">
       <div className="flex flex-col gap-2">
+        <p className="text-xs text-gray-500">
+          Smart Account: {smartAccount?.address}
+        </p>
+        <p className="text-xs text-gray-500">
+          Authorization: {smartAccountClient?.account?.authorization?.address}
+        </p>
+        <div className="p-2 bg-green-100 text-green-500 border border-green-200 rounded-md text-xs">
+          Expected to work.
+        </div>
         <div className="flex flex-col">
           <label>To</label>
           <input

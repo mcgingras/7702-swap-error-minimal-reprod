@@ -128,13 +128,14 @@ export const useSwap7702 = ({
           executor: "self",
         });
 
-      const kernelSender = account.address;
+      console.log("authorization", authorization);
+
       const quoteResponse = await getQuote({
         chainId,
         sellToken: getTokenAddress(sellToken),
         buyToken: getTokenAddress(buyToken),
         sellAmount: parseUnits(sellAmount, 18).toString(),
-        taker: kernelSender,
+        taker: privyWallet.address as `0x${string}`,
       });
 
       console.log("quoteResponse", quoteResponse);
@@ -165,7 +166,7 @@ export const useSwap7702 = ({
         });
 
         const currentAllowance = await tokenContract.read.allowance([
-          kernelSender,
+          privyWallet.address as `0x${string}`,
           PERMIT2_ADDRESS,
         ]);
 
